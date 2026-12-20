@@ -1,0 +1,27 @@
+{
+  "name": "riwayah-graph",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.10.1",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "format": "biome format --write .",
+    "db:migrate": "pnpm --filter @riwayah/database db:migrate",
+    "db:seed": "pnpm --filter @riwayah/database db:seed",
+    "graph:sync": "pnpm --filter @riwayah/graph graph:sync",
+    "graph:rebuild": "pnpm --filter @riwayah/graph graph:rebuild"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^1.9.4",
+    "turbo": "^2.4.4",
+    "typescript": "^5.8.2",
+    "vitest": "^3.0.9"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://biomejs.dev/schemas/1.9.4/schema.json",
+  "extends": ["./packages/config/biome.json"],
+  "files": {
+    "ignore": [
+      ".agents/**",
+      ".git/**",
+      ".github/**",
+      ".hydradb/**",
+      ".next/**",
+      ".turbo/**",
+      "data/**",
+      "dist/**",
+      "ingestion/**",
+      "node_modules/**",
+      "skills-lock.json"
+    ]
+  }
+}

@@ -4,12 +4,18 @@
 
 ## System Boundaries
 
-- **`apps/web`** — Next.js App Router, React, strict TypeScript, Tailwind CSS, shadcn/ui, Lucide, Cytoscape.js, TanStack Query, Zod.
-- **`apps/api`** — Node.js, TypeScript, Fastify, Zod, OpenAPI. Sole authority for application data access and graph synchronization.
-- **`packages/{contracts,database,graph,config,ui}`** — Shared Zod contracts, Drizzle ORM PostgreSQL schema/migrations/seed, HydraDB client/projection/queries, shared tooling configs, and shared UI primitives.
-- **`ingestion/`** — Python 3, Pydantic, optional Pandas, Arabic normalization, adapters, identity resolution, and CLI commands. Dedicated offline/CLI pipeline; omit any Python HTTP server.
+- **`apps/web` (`@riwayah/web`)** — Next.js App Router, React, strict TypeScript, Tailwind CSS, shadcn/ui, Lucide, Cytoscape.js, TanStack Query, Zod.
+- **`apps/api` (`@riwayah/api`)** — Node.js, TypeScript, Fastify, Zod, OpenAPI. Sole authority for application data access and graph synchronization.
+- **`packages/*`** — `@riwayah/contracts` (shared Zod contracts), `@riwayah/database` (Drizzle ORM PostgreSQL schema/migrations/seed), `@riwayah/graph` (HydraDB client/projection/queries), `@riwayah/config` (shared TS/Biome configs), `@riwayah/ui` (shared UI utilities/primitives).
+- **`ingestion/` (`riwayah-ingestion`)** — Python 3.11+, Pydantic v2, optional Pandas, Arabic normalization, adapters, identity resolution, and `riwayah-ingest` CLI. Dedicated offline/CLI pipeline; omit any Python HTTP server.
 - **Data stores** — PostgreSQL is the **authoritative** relational store. HydraDB ([https://hydradb.com/#Architecture](https://hydradb.com/#Architecture)) is a **derived, rebuildable** graph projection.
 - **Local stack** — Docker Compose runs `web`, `api`, `postgres`, and `hydradb` locally via `docker compose up --build`. Add Redis only when a concrete v1 requirement justifies it.
+
+## Commands
+
+- **JS/TS monorepo (pnpm + Turborepo):** `pnpm install`, `pnpm dev`, `pnpm build`, `pnpm typecheck`, `pnpm lint`, `pnpm test`, `pnpm format`.
+- **Database & graph:** `pnpm db:migrate`, `pnpm db:seed`, `pnpm graph:sync`, `pnpm graph:rebuild`.
+- **Python (`ingestion/`):** create venv via Python 3.11+/3.12 (`python -m venv ingestion/.venv`), install `pip install -e "ingestion[dev]"`, then run `pytest`, `ruff check .`, and `riwayah-ingest --help`.
 
 ## Non-Negotiable Invariants
 
