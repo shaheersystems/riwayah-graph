@@ -1,0 +1,373 @@
+{
+  "skills": {
+    "api-design-principles": {
+      "commit": "ec7a90c03fcb6a453bf79e14de611b23d04c1c53",
+      "computedHash": "cd8889e86d651fbc7ec5f1cdf1920cdc0fa6bd2ca6ca01b8d93e9d2f6b54c7a6",
+      "installMode": "copy",
+      "skillPath": "plugins/backend-development/skills/api-design-principles/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "architect": {
+      "commit": "b5041504c48fc9b357237d79e1fb6ebcbfe277ce",
+      "computedHash": "54a9011efab913c311ebc54b1ba8f8832c0c36fe4d3d8cd17cf4876ffe7c9b63",
+      "installMode": "copy",
+      "skillPath": "skills/architect/SKILL.md",
+      "source": "backnotprop/pstack",
+      "sourceType": "github"
+    },
+    "arena": {
+      "commit": "b5041504c48fc9b357237d79e1fb6ebcbfe277ce",
+      "computedHash": "4c7741116d3cdba8ccc382034743351d2ac98ee28fc7bae54493f704fabedf72",
+      "installMode": "copy",
+      "skillPath": "skills/arena/SKILL.md",
+      "source": "backnotprop/pstack",
+      "sourceType": "github"
+    },
+    "blast-radius": {
+      "commit": "b5041504c48fc9b357237d79e1fb6ebcbfe277ce",
+      "computedHash": "0757c44120a174426d00dc1d5f30dcc0c69b13e39fa406038b427aad090a915e",
+      "installMode": "copy",
+      "skillPath": "skills/blast-radius/SKILL.md",
+      "source": "backnotprop/pstack",
+      "sourceType": "github"
+    },
+    "code-review": {
+      "commit": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+      "computedHash": "1bcd7a01fbe7aac807def8ae9248b2c30ee8ccf0c4b66971de1b2f44eb8fcd9f",
+      "installMode": "copy",
+      "skillPath": "skills/engineering/code-review/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github"
+    },
+    "codebase-design": {
+      "commit": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+      "computedHash": "d40f025dc1b0f2020663260f38f2bcb8d6ed3523afb11e5fda624b01238677e8",
+      "installMode": "copy",
+      "skillPath": "skills/engineering/codebase-design/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github"
+    },
+    "correct": {
+      "commit": "b5041504c48fc9b357237d79e1fb6ebcbfe277ce",
+      "computedHash": "0b186b59c59cee41abc67839a426d5b2ca2504746c9ec704d2ce1dd2414818e1",
+      "installMode": "copy",
+      "skillPath": "skills/correct/SKILL.md",
+      "source": "backnotprop/pstack",
+      "sourceType": "github"
+    },
+    "create-verification-skill": {
+      "commit": "b5041504c48fc9b357237d79e1fb6ebcbfe277ce",
+      "computedHash": "8922d9f88a8376171d1c267f9a5e39e8e02e645f73db2a47d634d1502e53807b",
+      "installMode": "copy",
+      "skillPath": "skills/create-verification-skill/SKILL.md",
+      "source": "backnotprop/pstack",
+      "sourceType": "github"
+    },
+    "diagnosing-bugs": {
+      "commit": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+      "computedHash": "87c78ae966e591f9ceb177789cc5cc9de69277cd26679ffd36ca5300f430d513",
+      "installMode": "copy",
+      "skillPath": "skills/engineering/diagnosing-bugs/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github"
+    },
+    "domain-modeling": {
+      "commit": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+      "computedHash": "0309daaa3e5520b6a1d9c8496bb20284c478748148910730294311ee5690e364",
+      "installMode": "copy",
+      "skillPath": "skills/engineering/domain-modeling/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github"
+    },
+    "frontend-design": {
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "computedHash": "83485963700bcf11d5bf78118facb301676b69d918fee2e45a95e7f1a2840f6c",
+      "installMode": "copy",
+      "skillPath": "skills/frontend-design/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github"
+    },
+    "how": {
+      "commit": "b5041504c48fc9b357237d79e1fb6ebcbfe277ce",
+      "computedHash": "0ac9c6e5c4a04211256cb30dfda2a1ef2516a01c617d026a6ec397ce3a32206b",
+      "installMode": "copy",
+      "skillPath": "skills/how/SKILL.md",
+      "source": "backnotprop/pstack",
+      "sourceType": "github"
+    },
+    "implement": {
+      "commit": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+      "computedHash": "abe188a500831f368a485445255512b072da7c136d9be3ff3bc20c23b6109ee8",
+      "installMode": "copy",
+      "skillPath": "skills/engineering/implement/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github"
+    },
+    "implement-spec": {
+      "commit": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+      "computedHash": "e7c9931a6b11f437d035be6138870be99e924ff717b5c568e80b4252cf316a2e",
+      "installMode": "copy",
+      "skillPath": "skills/engineering/implement-spec/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github"
+    },
+    "improve-codebase-architecture": {
+      "commit": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+      "computedHash": "ba3c687d1f7e318ce14494332edac52d2ee8acc79ed5026b2772ee2fbc4212d3",
+      "installMode": "copy",
+      "skillPath": "skills/engineering/improve-codebase-architecture/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github"
+    },
+    "maintain-verification-skill": {
+      "commit": "b5041504c48fc9b357237d79e1fb6ebcbfe277ce",
+      "computedHash": "da23f8f80fb3730279fcc332fd9c30327f28889ee7bc71391b9dcaccf77f04bd",
+      "installMode": "copy",
+      "skillPath": "skills/maintain-verification-skill/SKILL.md",
+      "source": "backnotprop/pstack",
+      "sourceType": "github"
+    },
+    "nextjs-app-router-patterns": {
+      "commit": "ec7a90c03fcb6a453bf79e14de611b23d04c1c53",
+      "computedHash": "39b84480d3a62355fd1199173dc70b97efe1daf6dbfae560cc7b85e127934a98",
+      "installMode": "copy",
+      "skillPath": "plugins/frontend-mobile-development/skills/nextjs-app-router-patterns/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "nodejs-backend-patterns": {
+      "commit": "ec7a90c03fcb6a453bf79e14de611b23d04c1c53",
+      "computedHash": "e478380e9c9d245d0c4caf6574d00934aca71fc62101e571262cdd26f958f4f1",
+      "installMode": "copy",
+      "skillPath": "plugins/javascript-typescript/skills/nodejs-backend-patterns/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "openapi-spec-generation": {
+      "commit": "ec7a90c03fcb6a453bf79e14de611b23d04c1c53",
+      "computedHash": "7d034b06630d89c13d4ac440529eb1832ac8643beddb62ba68fc05324e0a21f1",
+      "installMode": "copy",
+      "skillPath": "plugins/documentation-generation/skills/openapi-spec-generation/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "postgresql-table-design": {
+      "commit": "ec7a90c03fcb6a453bf79e14de611b23d04c1c53",
+      "computedHash": "c2d9f4b5037b4320be0cc2489eeb287d3147477ae1f48b33f5f897e2c562ed06",
+      "installMode": "copy",
+      "skillPath": "plugins/database-design/skills/postgresql-table-design/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "pr": {
+      "commit": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+      "computedHash": "a66195583d0f9323004cdd4da169f93449071f29023671f3e31a916e740f6861",
+      "installMode": "copy",
+      "skillPath": "skills/engineering/pr/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github"
+    },
+    "principle-boundary-discipline": {
+      "commit": "b5041504c48fc9b357237d79e1fb6ebcbfe277ce",
+      "computedHash": "883ae4cd417f71a921fad3c97d43ee300c8fdc21e7b2ac93fca5d6ebf8dd88cb",
+      "installMode": "copy",
+      "skillPath": "skills/principle-boundary-discipline/SKILL.md",
+      "source": "backnotprop/pstack",
+      "sourceType": "github"
+    },
+    "principle-make-operations-idempotent": {
+      "commit": "b5041504c48fc9b357237d79e1fb6ebcbfe277ce",
+      "computedHash": "7fc3f1a379e45bb75cbc39c3a7376c79b01623ab66c5cddfc69dc3aa0f0b9449",
+      "installMode": "copy",
+      "skillPath": "skills/principle-make-operations-idempotent/SKILL.md",
+      "source": "backnotprop/pstack",
+      "sourceType": "github"
+    },
+    "principle-model-the-domain": {
+      "commit": "b5041504c48fc9b357237d79e1fb6ebcbfe277ce",
+      "computedHash": "da6249b9bbeeab1cd3121a3e9da93afad78df31f19c0269e937b7a1df09eda06",
+      "installMode": "copy",
+      "skillPath": "skills/principle-model-the-domain/SKILL.md",
+      "source": "backnotprop/pstack",
+      "sourceType": "github"
+    },
+    "principle-prove-it-works": {
+      "commit": "b5041504c48fc9b357237d79e1fb6ebcbfe277ce",
+      "computedHash": "6b8cb78358692d4a89ed278de466e590fb22511c4df1fb4b88b1c59a3d3be54f",
+      "installMode": "copy",
+      "skillPath": "skills/principle-prove-it-works/SKILL.md",
+      "source": "backnotprop/pstack",
+      "sourceType": "github"
+    },
+    "principle-sequence-verifiable-units": {
+      "commit": "b5041504c48fc9b357237d79e1fb6ebcbfe277ce",
+      "computedHash": "a45fa592a4871e33c097be8c062ce1e895ea4905b9ed889e7d3717e970a497b2",
+      "installMode": "copy",
+      "skillPath": "skills/principle-sequence-verifiable-units/SKILL.md",
+      "source": "backnotprop/pstack",
+      "sourceType": "github"
+    },
+    "principle-test-behavior-not-implementation": {
+      "commit": "b5041504c48fc9b357237d79e1fb6ebcbfe277ce",
+      "computedHash": "0b436fc397a24b127e26f9db296517f1fd5c2d4ee110dcead633b52f78ef2254",
+      "installMode": "copy",
+      "skillPath": "skills/principle-test-behavior-not-implementation/SKILL.md",
+      "source": "backnotprop/pstack",
+      "sourceType": "github"
+    },
+    "principle-type-system-discipline": {
+      "commit": "b5041504c48fc9b357237d79e1fb6ebcbfe277ce",
+      "computedHash": "5fb7002fbacc549dfca0e7bc86f37d09dd6976f79ac2999b69fdb06f7fdcb9d4",
+      "installMode": "copy",
+      "skillPath": "skills/principle-type-system-discipline/SKILL.md",
+      "source": "backnotprop/pstack",
+      "sourceType": "github"
+    },
+    "python-project-structure": {
+      "commit": "ec7a90c03fcb6a453bf79e14de611b23d04c1c53",
+      "computedHash": "b7d35eb6783ddf2a99c130dc570e47341fd78749024382a6f74d146024404918",
+      "installMode": "copy",
+      "skillPath": "plugins/python-development/skills/python-project-structure/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "python-testing-patterns": {
+      "commit": "ec7a90c03fcb6a453bf79e14de611b23d04c1c53",
+      "computedHash": "8113c05a831d4872c9294b0df26a335c09af423ee2e23d8b9b6817b300d96796",
+      "installMode": "copy",
+      "skillPath": "plugins/python-development/skills/python-testing-patterns/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "python-type-safety": {
+      "commit": "ec7a90c03fcb6a453bf79e14de611b23d04c1c53",
+      "computedHash": "f993e4c721397568ebfa3f40693c768470c10bf5966fc0aa071925eaa3b61918",
+      "installMode": "copy",
+      "skillPath": "plugins/python-development/skills/python-type-safety/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "research": {
+      "commit": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+      "computedHash": "7662666af51f8b1672ed7d88360d4b82656da21bb7b11c49e956eeb3036b85d5",
+      "installMode": "copy",
+      "skillPath": "skills/engineering/research/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github"
+    },
+    "supabase-postgres-best-practices": {
+      "commit": "c9be0e931b7930f7d02126d04774d904c381e7d7",
+      "computedHash": "3eb972c2d7c818e544e35cc33ea8d7147d4d78ae08142ef40037b0fbac7a2505",
+      "installMode": "copy",
+      "skillPath": "skills/supabase-postgres-best-practices/SKILL.md",
+      "source": "supabase/agent-skills",
+      "sourceType": "github"
+    },
+    "tailwind-design-system": {
+      "commit": "ec7a90c03fcb6a453bf79e14de611b23d04c1c53",
+      "computedHash": "c807f0c9619e8c389879f55846c2e395956f1073ab6d01a93fbb30b340015ab1",
+      "installMode": "copy",
+      "skillPath": "plugins/frontend-mobile-development/skills/tailwind-design-system/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "tdd": {
+      "commit": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+      "computedHash": "bffd3030bb0bf970d839dbff3e643492a45932d2a33e61edc8f193f4f69159a1",
+      "installMode": "copy",
+      "skillPath": "skills/engineering/tdd/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github"
+    },
+    "to-tickets": {
+      "commit": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+      "computedHash": "47fd8213fdeb06518742443d9acee53deeded22572a88d8528dfca523234503b",
+      "installMode": "copy",
+      "skillPath": "skills/engineering/to-tickets/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github"
+    },
+    "triage": {
+      "commit": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+      "computedHash": "4342a07c9ebe0696713ec93a883c46e56503a587a34d824fabab5ca61e3bdfbb",
+      "installMode": "copy",
+      "skillPath": "skills/engineering/triage/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github"
+    },
+    "typescript-advanced-types": {
+      "commit": "ec7a90c03fcb6a453bf79e14de611b23d04c1c53",
+      "computedHash": "4ec5abb7c8d48abd6dfea0c4acd9816b5e114ac4c8da9be0fdac68bed92e9abf",
+      "installMode": "copy",
+      "skillPath": "plugins/javascript-typescript/skills/typescript-advanced-types/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "typescript-best-practices": {
+      "commit": "b5041504c48fc9b357237d79e1fb6ebcbfe277ce",
+      "computedHash": "564c9de7156671d091801311af1bff19dabdcac091d1b159a1a82b8f2f5712d6",
+      "installMode": "copy",
+      "skillPath": "skills/typescript-best-practices/SKILL.md",
+      "source": "backnotprop/pstack",
+      "sourceType": "github"
+    },
+    "unslop": {
+      "commit": "b5041504c48fc9b357237d79e1fb6ebcbfe277ce",
+      "computedHash": "16b4c6af803d25028b40af775bc42a1c9ce85c741c7d117054c781f8e40d6f47",
+      "installMode": "copy",
+      "skillPath": "skills/unslop/SKILL.md",
+      "source": "backnotprop/pstack",
+      "sourceType": "github"
+    },
+    "vercel-composition-patterns": {
+      "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+      "computedHash": "b65525acaa709f7565aefd21d5def822cb4169cb1e78cd0e4fef630f084ff088",
+      "installMode": "copy",
+      "skillPath": "skills/composition-patterns/SKILL.md",
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github"
+    },
+    "vercel-react-best-practices": {
+      "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+      "computedHash": "5b2570ca07db182833ba721f0f2c4482370a91a2d4b494050c3388fb8efe6a05",
+      "installMode": "copy",
+      "skillPath": "skills/react-best-practices/SKILL.md",
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github"
+    },
+    "web-design-guidelines": {
+      "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+      "computedHash": "5994e4cfd86144903d2ba750f862b9e36af15e3297aac983679e347b99f6cb71",
+      "installMode": "copy",
+      "skillPath": "skills/web-design-guidelines/SKILL.md",
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github"
+    },
+    "webapp-testing": {
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "computedHash": "48cd9a742a59250edec6db89cf081ef5465f365e2133f6d6c5e29c380b754b7d",
+      "installMode": "copy",
+      "skillPath": "skills/webapp-testing/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github"
+    },
+    "why": {
+      "commit": "b5041504c48fc9b357237d79e1fb6ebcbfe277ce",
+      "computedHash": "74808a284f2e6116721fb43aeb99ab61179291c517f07fb3282107c5be0591c5",
+      "installMode": "copy",
+      "skillPath": "skills/why/SKILL.md",
+      "source": "backnotprop/pstack",
+      "sourceType": "github"
+    },
+    "writing-for-agents": {
+      "commit": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+      "computedHash": "e79a2476b2417b228922453478d9505a6b9af19f3a412e560728ce62ed3555ca",
+      "installMode": "copy",
+      "skillPath": "skills/productivity/writing-for-agents/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
