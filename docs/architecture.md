@@ -98,10 +98,13 @@ Adjust details as needed while keeping clear boundaries between frontend, API, r
 
 ## Local Docker Compose Stack
 
-Services: `web`, `api`, `postgres`, `hydradb` (ingestion CLI runs via documented local Python commands or an optional dedicated container profile).
+Services: `web`, `api`, `postgres`, `hydradb`, plus an optional `ingestion` CLI profile (`docker compose --profile ingestion run --rm ingestion --help`).
 
 Requirements:
-- Health checks, persistent database volumes, environment variable configuration, startup dependency ordering, migrations, seed/fixture data, graph synchronization, and sensible local-dev defaults.
+- Health checks, persistent named volumes (`postgres_data`, `hydradb_data`, disposable `hydradb_cache`), environment variable configuration, startup dependency ordering (`postgres` & `hydradb` healthy -> `api` healthy -> `web`), migrations, seed/fixture data, graph synchronization, and sensible local-dev defaults.
+- Bootstrap local HydraDB bearer token once before first startup:
+  - Windows PowerShell: `.\infra\scripts\init-hydradb-token.ps1`
+  - Linux / macOS: `./infra/scripts/init-hydradb-token.sh`
 - Primary startup command: `docker compose up --build`.
 - Local `hydradb` settings (ports, auth token file, `/healthz` vs `/readyz`) live in [`docs/graph-model.md`](graph-model.md).
 - Zero paid cloud dependencies, production credentials, or committed secrets.

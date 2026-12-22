@@ -1,0 +1,167 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-riwayah}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-riwayah_local_dev}
+      POSTGRES_DB: ${POSTGRES_DB:-riwayah_graph}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+  hydradb:
+    image: ghcr.io/hydra-db/hydradb:latest
+    restart: unless-stopped
+    # Ensure persistent named volumes are writable by HydraDB's non-root uid/gid (10001:10001),
+    # then drop privileges before exec'ing graph-node as PID 1.
+    user: "0:0"
+    entrypoint:
+      - sh
+      - -c
+      - >-
+        mkdir -p /data /var/cache/slatedb /tmp/graph &&
+        chown -R 10001:10001 /data /var/cache/slatedb /tmp/graph &&
+        exec setpriv --reuid=10001 --regid=10001 --clear-groups /usr/local/bin/graph-node
+    environment:
+      CLOUD_PROVIDER: local
+      LOCAL_PATH: /data
+      GRAPH_NAMESPACE: ${HYDRADB_GRAPH_NAMESPACE:-default}
+      GRAPH_ID: ${HYDRADB_GRAPH_ID:-default}
+      GRAPH_CELL_ID: ${HYDRADB_CELL_ID:-cell-0}
+      GRAPH_CELLS: ${HYDRADB_CELL_ID:-cell-0}
+      GRAPH_NODE_ID: node-0
+      GRAPH_ADVERTISED_BOLT_ADDR: 127.0.0.1:7687
+      GRAPH_BOLT_NODE_ADDRESSES: node-0=hydradb:7687
+      GRAPH_AUTH_TOKEN_FILE: /run/secrets/auth-token
+      GRAPH_ALLOW_PLAINTEXT: ${HYDRADB_ALLOW_PLAINTEXT:-true}
+      GRAPH_USAGE_REPORT_ENABLED: "false"
+    ports:
+      - "127.0.0.1:7687:7687"
+      - "127.0.0.1:8443:8443"
+      - "127.0.0.1:9090:9090"
+    volumes:
+      - hydradb_data:/data
+      - hydradb_cache:/var/cache/slatedb
+      - type: bind
+        source: ${HYDRADB_AUTH_TOKEN_FILE:-./.hydradb/auth-token}
+        target: /run/secrets/auth-token
+        read_only: true
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - >-
+          bash -c '
+          exec 3<>/dev/tcp/127.0.0.1/9090 &&
+          printf "GET /readyz HTTP/1.1\r\nHost: 127.0.0.1\r\nConnection: close\r\n\r\n" >&3 &&
+          head -n 1 <&3 | grep -Eq "^HTTP/1\.[01] 200" &&
+          exec 3<&- &&
+          exec 4<>/dev/tcp/127.0.0.1/8443 &&
+          printf "GET /healthz HTTP/1.1\r\nHost: 127.0.0.1\r\nConnection: close\r\n\r\n" >&4 &&
+          head -n 1 <&4 | grep -Eq "^HTTP/1\.[01] 200" &&
+          exec 4<&-
+          '
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+
+  api:
+    build:
+      context: .
+      dockerfile: infra/docker/api.Dockerfile
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      hydradb:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      API_HOST: 0.0.0.0
+      API_PORT: 4000
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      DATABASE_URL: postgresql://${POSTGRES_USER:-riwayah}:${POSTGRES_PASSWORD:-riwayah_local_dev}@postgres:5432/${POSTGRES_DB:-riwayah_graph}
+      HYDRADB_BOLT_URL: bolt://hydradb:7687
+      HYDRADB_HTTP_URL: http://hydradb:8443
+      HYDRADB_ADMIN_URL: http://hydradb:9090
+      HYDRADB_GRAPH_NAMESPACE: ${HYDRADB_GRAPH_NAMESPACE:-default}
+      HYDRADB_GRAPH_ID: ${HYDRADB_GRAPH_ID:-default}
+      HYDRADB_CELL_ID: ${HYDRADB_CELL_ID:-cell-0}
+      HYDRADB_AUTH_TOKEN_FILE: /run/secrets/auth-token
+      HYDRADB_ALLOW_PLAINTEXT: ${HYDRADB_ALLOW_PLAINTEXT:-true}
+      ADMIN_API_TOKEN: ${ADMIN_API_TOKEN:-change-me-local-admin-token}
+    ports:
+      - "127.0.0.1:${API_PORT:-4000}:4000"
+    volumes:
+      - type: bind
+        source: ${HYDRADB_AUTH_TOKEN_FILE:-./.hydradb/auth-token}
+        target: /run/secrets/auth-token
+        read_only: true
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:4000/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+  web:
+    build:
+      context: .
+      dockerfile: infra/docker/web.Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:4000}
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      HOSTNAME: 0.0.0.0
+      PORT: 3000
+      NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:4000}
+      INTERNAL_API_URL: http://api:4000
+    ports:
+      - "127.0.0.1:${WEB_PORT:-3000}:3000"
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:3000/').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 15s
+
+  ingestion:
+    build:
+      context: .
+      dockerfile: infra/docker/ingestion.Dockerfile
+    profiles:
+      - ingestion
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-riwayah}:${POSTGRES_PASSWORD:-riwayah_local_dev}@postgres:5432/${POSTGRES_DB:-riwayah_graph}
+    volumes:
+      - type: bind
+        source: ./data
+        target: /app/data
+
+volumes:
+  postgres_data:
+  hydradb_data:
+  hydradb_cache:
