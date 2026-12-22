@@ -80,6 +80,13 @@
       "source": "mattpocock/skills",
       "sourceType": "github"
     },
+    "extract-taste": {
+      "commit": "62ac2c76e189f040b8088e45be3ff4508b04f1b1",
+      "computedHash": "112fe9b99c1552109820c6d614cf35a8c32c03f40bf0d57beb26a438bf0322b7",
+      "skillPath": "skills/extract-taste/SKILL.md",
+      "source": "ibelick/skills",
+      "sourceType": "github"
+    },
     "frontend-design": {
       "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
       "computedHash": "83485963700bcf11d5bf78118facb301676b69d918fee2e45a95e7f1a2840f6c",
@@ -246,6 +253,13 @@
       "installMode": "copy",
       "skillPath": "plugins/python-development/skills/python-type-safety/SKILL.md",
       "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "refine-taste": {
+      "commit": "62ac2c76e189f040b8088e45be3ff4508b04f1b1",
+      "computedHash": "8ca5e81c1623ced32cbd81e5b7704c895044592f54275497cd3d18da2f1806be",
+      "skillPath": "skills/refine-taste/SKILL.md",
+      "source": "ibelick/skills",
       "sourceType": "github"
     },
     "research": {
