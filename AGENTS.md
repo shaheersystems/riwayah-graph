@@ -50,3 +50,7 @@ Load only the document that matches the branch of work you are executing:
 ## Agent Skills
 
 48 curated project skills are vendored under `.agents/skills/` (lockfile: `skills-lock.json`), covering Matt Pocock's engineering workflow skills, Cursor `pstack` engineering/principle skills, Vercel React/Next.js/Turborepo skills, Anthropic frontend/webapp-testing skills, shadcn/ui, Supabase Postgres best practices, and wshobson backend/API/Python skills. Read the `SKILL.md` for each skill named in your target issue's `Recommended Skills` section before implementing.
+
+
+### Note:
+Before UI work, read the canvas in taste/linear: its :root values, header rules and the pieces of the kinds the work needs
