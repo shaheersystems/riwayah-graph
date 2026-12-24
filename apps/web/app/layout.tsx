@@ -1,3 +1,6 @@
+import "@/styles/theme.css";
+import "@/styles/interop.css";
+import "@/styles/stylex.css";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
