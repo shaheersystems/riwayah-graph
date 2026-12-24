@@ -4,19 +4,37 @@
   "private": true,
   "type": "module",
   "exports": {
-    ".": {
-      "types": "./dist/index.d.ts",
-      "default": "./dist/index.js"
-    }
+    ".": "./src/index.ts",
+    "./components/*": "./src/components/ui/*.tsx",
+    "./theme/*": "./src/theme/*.ts",
+    "./styles/*.css": "./src/styles/*.css",
+    "./lib/*": "./src/lib/*.ts"
   },
   "scripts": {
-    "build": "tsc -p tsconfig.json",
-    "dev": "tsc -p tsconfig.json --watch",
+    "build": "tsc -p tsconfig.json --noEmit",
+    "dev": "tsc -p tsconfig.json --noEmit --watch",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "lint": "biome check .",
     "test": "vitest run"
   },
+  "dependencies": {
+    "@base-ui/react": "^1.10.0",
+    "@fontsource/geist-mono": "^5.3.1",
+    "@fontsource/geist-sans": "^5.3.1",
+    "@phosphor-icons/react": "^2.1.10",
+    "@stylexjs/stylex": "0.19.0",
+    "clsx": "^2.1.1"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
   "devDependencies": {
-    "@riwayah/config": "workspace:*"
+    "@riwayah/config": "workspace:*",
+    "@types/node": "^22.13.9",
+    "@types/react": "^19.0.10",
+    "@types/react-dom": "^19.0.4",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
   }
 }

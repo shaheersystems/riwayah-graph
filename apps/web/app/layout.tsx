@@ -1,5 +1,5 @@
-import "@/styles/theme.css";
-import "@/styles/interop.css";
+import "@riwayah/ui/styles/theme.css";
+import "@riwayah/ui/styles/interop.css";
 import "@/styles/stylex.css";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";

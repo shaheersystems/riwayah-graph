@@ -1,6 +1,6 @@
-import { Button } from "@/components/ui/button";
-import { color, leading, space, text, tracking } from "@/theme/tokens.stylex";
 import { getTextDirection } from "@riwayah/ui";
+import { Button } from "@riwayah/ui/components/button";
+import { color, leading, space, text, tracking } from "@riwayah/ui/theme/tokens.stylex";
 import * as stylex from "@stylexjs/stylex";
 
 const styles = stylex.create({
@@ -39,9 +39,9 @@ export default function HomePage() {
     <main dir={getTextDirection("en")} {...stylex.props(styles.main)}>
       <h1 {...stylex.props(styles.heading)}>Isnad Graph Explorer</h1>
       <p {...stylex.props(styles.description)}>
-        Monorepo scaffold initialized with Arene UI (Base UI + StyleX). Frontend navigation,
-        Cytoscape.js graph explorer, and API integration will be implemented in Phase 5 (issues
-        #13–#17).
+        Monorepo scaffold initialized with Arene UI (Base UI + StyleX) in @riwayah/ui. Frontend
+        navigation, Cytoscape.js graph explorer, and API integration will be implemented in Phase 5
+        (issues #13–#17).
       </p>
       <div {...stylex.props(styles.actions)}>
         <Button>Explore Graph</Button>

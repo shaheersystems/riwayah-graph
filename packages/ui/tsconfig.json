@@ -1,8 +1,9 @@
 {
-  "extends": "@riwayah/config/tsconfig.node.json",
+  "extends": "@riwayah/config/tsconfig.nextjs.json",
   "compilerOptions": {
-    "rootDir": "src",
-    "outDir": "dist"
+    "paths": {
+      "@/*": ["./src/*"]
+    }
   },
-  "include": ["src"]
+  "include": ["src", "tests"]
 }

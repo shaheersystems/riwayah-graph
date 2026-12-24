@@ -1,6 +1,11 @@
+import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const projectRoot = fileURLToPath(new URL(".", import.meta.url));
+const uiSrcGlob = `${path
+  .resolve(projectRoot, "../../packages/ui/src")
+  .split(path.sep)
+  .join("/")}/**/*.{js,jsx,ts,tsx}`;
 
 /** @type {import("postcss-load-config").Config} */
 const config = {
@@ -13,7 +18,7 @@ const config = {
         "features/**/*.{js,jsx,ts,tsx}",
         "hooks/**/*.{js,jsx,ts,tsx}",
         "lib/**/*.{js,jsx,ts,tsx}",
-        "theme/**/*.{js,jsx,ts,tsx}",
+        uiSrcGlob,
       ],
       useCSSLayers: { before: ["arene.base"] },
     },
