@@ -1,6 +1,6 @@
 import { getTextDirection } from "@riwayah/ui";
 import { Button } from "@riwayah/ui/components/button";
-import { color, leading, space, text, tracking } from "@riwayah/ui/theme/tokens.stylex";
+import { color, font, leading, space, text, tracking } from "@riwayah/ui/theme/tokens.stylex";
 import * as stylex from "@stylexjs/stylex";
 
 const styles = stylex.create({
@@ -15,10 +15,11 @@ const styles = stylex.create({
     paddingInline: space.s6,
   },
   heading: {
-    fontSize: text.xl3,
-    lineHeight: leading.xl3,
+    fontFamily: font.heading,
+    fontSize: text.xl4,
+    lineHeight: leading.xl4,
     letterSpacing: tracking.tight,
-    fontWeight: 600,
+    fontWeight: 400,
     color: color.foreground,
   },
   description: {
