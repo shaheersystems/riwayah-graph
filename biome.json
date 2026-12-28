@@ -13,6 +13,7 @@
       "dist/**",
       "ingestion/**",
       "node_modules/**",
+      "packages/database/migrations/meta/**",
       "skills-lock.json"
     ]
   }

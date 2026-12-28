@@ -15,11 +15,18 @@
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "lint": "biome check .",
     "test": "vitest run",
+    "db:generate": "pnpm build && drizzle-kit generate",
     "db:migrate": "pnpm build && node dist/migrate.js",
     "db:seed": "pnpm build && node dist/seed/index.js"
   },
   "devDependencies": {
     "@riwayah/config": "workspace:*",
-    "@types/node": "^22.13.9"
+    "@types/node": "^22.13.9",
+    "@types/pg": "^8.23.1",
+    "drizzle-kit": "^0.31.11"
+  },
+  "dependencies": {
+    "drizzle-orm": "^0.45.4",
+    "pg": "^8.23.1"
   }
 }

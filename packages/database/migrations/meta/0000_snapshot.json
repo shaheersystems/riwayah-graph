@@ -1,0 +1,1675 @@
+{
+  "id": "0eb4c550-9994-43cc-abf4-3ecd998231fc",
+  "prevId": "00000000-0000-0000-0000-000000000000",
+  "version": "7",
+  "dialect": "postgresql",
+  "tables": {
+    "public.chain_narrators": {
+      "name": "chain_narrators",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "bigint",
+          "primaryKey": true,
+          "notNull": true,
+          "identity": {
+            "type": "always",
+            "name": "chain_narrators_id_seq",
+            "schema": "public",
+            "increment": "1",
+            "startWith": "1",
+            "minValue": "1",
+            "maxValue": "9223372036854775807",
+            "cache": "1",
+            "cycle": false
+          }
+        },
+        "chain_id": {
+          "name": "chain_id",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "position": {
+          "name": "position",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "narrator_id": {
+          "name": "narrator_id",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "original_name": {
+          "name": "original_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "original_name_arabic": {
+          "name": "original_name_arabic",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "transmission_term": {
+          "name": "transmission_term",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "resolution_status": {
+          "name": "resolution_status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'unresolved'"
+        },
+        "extraction_confidence": {
+          "name": "extraction_confidence",
+          "type": "double precision",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "chain_narrators_narrator_id_idx": {
+          "name": "chain_narrators_narrator_id_idx",
+          "columns": [
+            {
+              "expression": "narrator_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "chain_narrators_chain_id_chains_id_fk": {
+          "name": "chain_narrators_chain_id_chains_id_fk",
+          "tableFrom": "chain_narrators",
+          "tableTo": "chains",
+          "columnsFrom": ["chain_id"],
+          "columnsTo": ["id"],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "chain_narrators_narrator_id_narrators_id_fk": {
+          "name": "chain_narrators_narrator_id_narrators_id_fk",
+          "tableFrom": "chain_narrators",
+          "tableTo": "narrators",
+          "columnsFrom": ["narrator_id"],
+          "columnsTo": ["id"],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "chain_narrators_chain_position_unique": {
+          "name": "chain_narrators_chain_position_unique",
+          "nullsNotDistinct": false,
+          "columns": ["chain_id", "position"]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "chain_narrators_position_non_negative": {
+          "name": "chain_narrators_position_non_negative",
+          "value": "\"chain_narrators\".\"position\" >= 0"
+        },
+        "chain_narrators_original_name_present": {
+          "name": "chain_narrators_original_name_present",
+          "value": "btrim(coalesce(\"chain_narrators\".\"original_name\", '')) <> '' or btrim(coalesce(\"chain_narrators\".\"original_name_arabic\", '')) <> ''"
+        },
+        "chain_narrators_resolution_status_valid": {
+          "name": "chain_narrators_resolution_status_valid",
+          "value": "\"chain_narrators\".\"resolution_status\" in ('resolved', 'unresolved', 'ambiguous')"
+        },
+        "chain_narrators_resolved_iff_linked": {
+          "name": "chain_narrators_resolved_iff_linked",
+          "value": "(\"chain_narrators\".\"resolution_status\" = 'resolved') = (\"chain_narrators\".\"narrator_id\" is not null)"
+        },
+        "chain_narrators_extraction_confidence_range": {
+          "name": "chain_narrators_extraction_confidence_range",
+          "value": "\"chain_narrators\".\"extraction_confidence\" between 0 and 1"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.chains": {
+      "name": "chains",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "bigint",
+          "primaryKey": true,
+          "notNull": true,
+          "identity": {
+            "type": "always",
+            "name": "chains_id_seq",
+            "schema": "public",
+            "increment": "1",
+            "startWith": "1",
+            "minValue": "1",
+            "maxValue": "9223372036854775807",
+            "cache": "1",
+            "cycle": false
+          }
+        },
+        "hadith_id": {
+          "name": "hadith_id",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "source_id": {
+          "name": "source_id",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "source_chain_id": {
+          "name": "source_chain_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "original_chain_text": {
+          "name": "original_chain_text",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "extraction_method": {
+          "name": "extraction_method",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "extraction_confidence": {
+          "name": "extraction_confidence",
+          "type": "double precision",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "verification_status": {
+          "name": "verification_status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'unverified'"
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "chains_source_id_idx": {
+          "name": "chains_source_id_idx",
+          "columns": [
+            {
+              "expression": "source_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "chains_hadith_id_hadiths_id_fk": {
+          "name": "chains_hadith_id_hadiths_id_fk",
+          "tableFrom": "chains",
+          "tableTo": "hadiths",
+          "columnsFrom": ["hadith_id"],
+          "columnsTo": ["id"],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "chains_source_id_data_sources_id_fk": {
+          "name": "chains_source_id_data_sources_id_fk",
+          "tableFrom": "chains",
+          "tableTo": "data_sources",
+          "columnsFrom": ["source_id"],
+          "columnsTo": ["id"],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "chains_hadith_source_chain_unique": {
+          "name": "chains_hadith_source_chain_unique",
+          "nullsNotDistinct": false,
+          "columns": ["hadith_id", "source_id", "source_chain_id"]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "chains_source_chain_id_not_blank": {
+          "name": "chains_source_chain_id_not_blank",
+          "value": "btrim(\"chains\".\"source_chain_id\") <> ''"
+        },
+        "chains_extraction_method_not_blank": {
+          "name": "chains_extraction_method_not_blank",
+          "value": "btrim(\"chains\".\"extraction_method\") <> ''"
+        },
+        "chains_extraction_confidence_range": {
+          "name": "chains_extraction_confidence_range",
+          "value": "\"chains\".\"extraction_confidence\" between 0 and 1"
+        },
+        "chains_verification_status_valid": {
+          "name": "chains_verification_status_valid",
+          "value": "\"chains\".\"verification_status\" in ('verified', 'unverified', 'unresolved')"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.narrator_identity_candidates": {
+      "name": "narrator_identity_candidates",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "bigint",
+          "primaryKey": true,
+          "notNull": true,
+          "identity": {
+            "type": "always",
+            "name": "narrator_identity_candidates_id_seq",
+            "schema": "public",
+            "increment": "1",
+            "startWith": "1",
+            "minValue": "1",
+            "maxValue": "9223372036854775807",
+            "cache": "1",
+            "cycle": false
+          }
+        },
+        "mention_reference": {
+          "name": "mention_reference",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "candidate_narrator_id": {
+          "name": "candidate_narrator_id",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "matching_score": {
+          "name": "matching_score",
+          "type": "double precision",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "matching_reasons": {
+          "name": "matching_reasons",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'[]'::jsonb"
+        },
+        "review_status": {
+          "name": "review_status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'pending'"
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "narrator_identity_candidates_candidate_narrator_id_idx": {
+          "name": "narrator_identity_candidates_candidate_narrator_id_idx",
+          "columns": [
+            {
+              "expression": "candidate_narrator_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "narrator_identity_candidates_review_status_idx": {
+          "name": "narrator_identity_candidates_review_status_idx",
+          "columns": [
+            {
+              "expression": "review_status",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "narrator_identity_candidates_mention_fk": {
+          "name": "narrator_identity_candidates_mention_fk",
+          "tableFrom": "narrator_identity_candidates",
+          "tableTo": "chain_narrators",
+          "columnsFrom": ["mention_reference"],
+          "columnsTo": ["id"],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "narrator_identity_candidates_narrator_fk": {
+          "name": "narrator_identity_candidates_narrator_fk",
+          "tableFrom": "narrator_identity_candidates",
+          "tableTo": "narrators",
+          "columnsFrom": ["candidate_narrator_id"],
+          "columnsTo": ["id"],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "narrator_identity_candidates_mention_candidate_unique": {
+          "name": "narrator_identity_candidates_mention_candidate_unique",
+          "nullsNotDistinct": false,
+          "columns": ["mention_reference", "candidate_narrator_id"]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "narrator_identity_candidates_matching_score_range": {
+          "name": "narrator_identity_candidates_matching_score_range",
+          "value": "\"narrator_identity_candidates\".\"matching_score\" between 0 and 1"
+        },
+        "narrator_identity_candidates_reasons_is_array": {
+          "name": "narrator_identity_candidates_reasons_is_array",
+          "value": "jsonb_typeof(\"narrator_identity_candidates\".\"matching_reasons\") = 'array'"
+        },
+        "narrator_identity_candidates_review_status_valid": {
+          "name": "narrator_identity_candidates_review_status_valid",
+          "value": "\"narrator_identity_candidates\".\"review_status\" in ('pending', 'approved', 'rejected')"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.transmission_edges": {
+      "name": "transmission_edges",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "bigint",
+          "primaryKey": true,
+          "notNull": true,
+          "identity": {
+            "type": "always",
+            "name": "transmission_edges_id_seq",
+            "schema": "public",
+            "increment": "1",
+            "startWith": "1",
+            "minValue": "1",
+            "maxValue": "9223372036854775807",
+            "cache": "1",
+            "cycle": false
+          }
+        },
+        "source_narrator_id": {
+          "name": "source_narrator_id",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "target_narrator_id": {
+          "name": "target_narrator_id",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "relationship_type": {
+          "name": "relationship_type",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'TRANSMITTED_FROM'"
+        },
+        "chain_id": {
+          "name": "chain_id",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "evidence_reference": {
+          "name": "evidence_reference",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "verification_status": {
+          "name": "verification_status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'unverified'"
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "transmission_edges_source_target_idx": {
+          "name": "transmission_edges_source_target_idx",
+          "columns": [
+            {
+              "expression": "source_narrator_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "target_narrator_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "transmission_edges_target_narrator_id_idx": {
+          "name": "transmission_edges_target_narrator_id_idx",
+          "columns": [
+            {
+              "expression": "target_narrator_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "transmission_edges_source_narrator_id_narrators_id_fk": {
+          "name": "transmission_edges_source_narrator_id_narrators_id_fk",
+          "tableFrom": "transmission_edges",
+          "tableTo": "narrators",
+          "columnsFrom": ["source_narrator_id"],
+          "columnsTo": ["id"],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "transmission_edges_target_narrator_id_narrators_id_fk": {
+          "name": "transmission_edges_target_narrator_id_narrators_id_fk",
+          "tableFrom": "transmission_edges",
+          "tableTo": "narrators",
+          "columnsFrom": ["target_narrator_id"],
+          "columnsTo": ["id"],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "transmission_edges_chain_id_chains_id_fk": {
+          "name": "transmission_edges_chain_id_chains_id_fk",
+          "tableFrom": "transmission_edges",
+          "tableTo": "chains",
+          "columnsFrom": ["chain_id"],
+          "columnsTo": ["id"],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "transmission_edges_chain_narrators_type_unique": {
+          "name": "transmission_edges_chain_narrators_type_unique",
+          "nullsNotDistinct": false,
+          "columns": ["chain_id", "source_narrator_id", "target_narrator_id", "relationship_type"]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "transmission_edges_distinct_narrators": {
+          "name": "transmission_edges_distinct_narrators",
+          "value": "\"transmission_edges\".\"source_narrator_id\" <> \"transmission_edges\".\"target_narrator_id\""
+        },
+        "transmission_edges_evidence_reference_not_blank": {
+          "name": "transmission_edges_evidence_reference_not_blank",
+          "value": "btrim(\"transmission_edges\".\"evidence_reference\") <> ''"
+        },
+        "transmission_edges_relationship_type_valid": {
+          "name": "transmission_edges_relationship_type_valid",
+          "value": "\"transmission_edges\".\"relationship_type\" in ('TRANSMITTED_FROM')"
+        },
+        "transmission_edges_verification_status_valid": {
+          "name": "transmission_edges_verification_status_valid",
+          "value": "\"transmission_edges\".\"verification_status\" in ('verified', 'unverified', 'unresolved')"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.hadiths": {
+      "name": "hadiths",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "bigint",
+          "primaryKey": true,
+          "notNull": true,
+          "identity": {
+            "type": "always",
+            "name": "hadiths_id_seq",
+            "schema": "public",
+            "increment": "1",
+            "startWith": "1",
+            "minValue": "1",
+            "maxValue": "9223372036854775807",
+            "cache": "1",
+            "cycle": false
+          }
+        },
+        "source_id": {
+          "name": "source_id",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "book_id": {
+          "name": "book_id",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "chapter_id": {
+          "name": "chapter_id",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "source_hadith_id": {
+          "name": "source_hadith_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "arabic_text": {
+          "name": "arabic_text",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "original_english_text": {
+          "name": "original_english_text",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "source_metadata": {
+          "name": "source_metadata",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'{}'::jsonb"
+        },
+        "import_status": {
+          "name": "import_status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'pending'"
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "hadiths_source_hadith_idx": {
+          "name": "hadiths_source_hadith_idx",
+          "columns": [
+            {
+              "expression": "source_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "source_hadith_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "hadiths_book_id_idx": {
+          "name": "hadiths_book_id_idx",
+          "columns": [
+            {
+              "expression": "book_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "hadiths_chapter_id_idx": {
+          "name": "hadiths_chapter_id_idx",
+          "columns": [
+            {
+              "expression": "chapter_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "hadiths_source_id_data_sources_id_fk": {
+          "name": "hadiths_source_id_data_sources_id_fk",
+          "tableFrom": "hadiths",
+          "tableTo": "data_sources",
+          "columnsFrom": ["source_id"],
+          "columnsTo": ["id"],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "hadiths_book_source_fk": {
+          "name": "hadiths_book_source_fk",
+          "tableFrom": "hadiths",
+          "tableTo": "books",
+          "columnsFrom": ["book_id", "source_id"],
+          "columnsTo": ["id", "source_id"],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "hadiths_chapter_book_fk": {
+          "name": "hadiths_chapter_book_fk",
+          "tableFrom": "hadiths",
+          "tableTo": "chapters",
+          "columnsFrom": ["chapter_id", "book_id"],
+          "columnsTo": ["id", "book_id"],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "hadiths_source_book_hadith_unique": {
+          "name": "hadiths_source_book_hadith_unique",
+          "nullsNotDistinct": false,
+          "columns": ["source_id", "book_id", "source_hadith_id"]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "hadiths_source_hadith_id_not_blank": {
+          "name": "hadiths_source_hadith_id_not_blank",
+          "value": "btrim(\"hadiths\".\"source_hadith_id\") <> ''"
+        },
+        "hadiths_arabic_text_not_blank": {
+          "name": "hadiths_arabic_text_not_blank",
+          "value": "btrim(\"hadiths\".\"arabic_text\") <> ''"
+        },
+        "hadiths_import_status_valid": {
+          "name": "hadiths_import_status_valid",
+          "value": "\"hadiths\".\"import_status\" in ('pending', 'imported', 'flagged')"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.translations": {
+      "name": "translations",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "bigint",
+          "primaryKey": true,
+          "notNull": true,
+          "identity": {
+            "type": "always",
+            "name": "translations_id_seq",
+            "schema": "public",
+            "increment": "1",
+            "startWith": "1",
+            "minValue": "1",
+            "maxValue": "9223372036854775807",
+            "cache": "1",
+            "cycle": false
+          }
+        },
+        "hadith_id": {
+          "name": "hadith_id",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "language": {
+          "name": "language",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "translator": {
+          "name": "translator",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "narrator_text": {
+          "name": "narrator_text",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "translated_text": {
+          "name": "translated_text",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "source_reference": {
+          "name": "source_reference",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "translations_hadith_id_hadiths_id_fk": {
+          "name": "translations_hadith_id_hadiths_id_fk",
+          "tableFrom": "translations",
+          "tableTo": "hadiths",
+          "columnsFrom": ["hadith_id"],
+          "columnsTo": ["id"],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "translations_hadith_language_translator_reference_unique": {
+          "name": "translations_hadith_language_translator_reference_unique",
+          "nullsNotDistinct": true,
+          "columns": ["hadith_id", "language", "translator", "source_reference"]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "translations_language_not_blank": {
+          "name": "translations_language_not_blank",
+          "value": "btrim(\"translations\".\"language\") <> ''"
+        },
+        "translations_translated_text_not_blank": {
+          "name": "translations_translated_text_not_blank",
+          "value": "btrim(\"translations\".\"translated_text\") <> ''"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.narrator_aliases": {
+      "name": "narrator_aliases",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "bigint",
+          "primaryKey": true,
+          "notNull": true,
+          "identity": {
+            "type": "always",
+            "name": "narrator_aliases_id_seq",
+            "schema": "public",
+            "increment": "1",
+            "startWith": "1",
+            "minValue": "1",
+            "maxValue": "9223372036854775807",
+            "cache": "1",
+            "cycle": false
+          }
+        },
+        "narrator_id": {
+          "name": "narrator_id",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "alias": {
+          "name": "alias",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "normalized_alias": {
+          "name": "normalized_alias",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "source": {
+          "name": "source",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "alias_type": {
+          "name": "alias_type",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "narrator_aliases_normalized_alias_idx": {
+          "name": "narrator_aliases_normalized_alias_idx",
+          "columns": [
+            {
+              "expression": "normalized_alias",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "narrator_aliases_narrator_id_narrators_id_fk": {
+          "name": "narrator_aliases_narrator_id_narrators_id_fk",
+          "tableFrom": "narrator_aliases",
+          "tableTo": "narrators",
+          "columnsFrom": ["narrator_id"],
+          "columnsTo": ["id"],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "narrator_aliases_narrator_alias_type_unique": {
+          "name": "narrator_aliases_narrator_alias_type_unique",
+          "nullsNotDistinct": false,
+          "columns": ["narrator_id", "alias", "alias_type"]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "narrator_aliases_alias_not_blank": {
+          "name": "narrator_aliases_alias_not_blank",
+          "value": "btrim(\"narrator_aliases\".\"alias\") <> ''"
+        },
+        "narrator_aliases_normalized_alias_not_blank": {
+          "name": "narrator_aliases_normalized_alias_not_blank",
+          "value": "btrim(\"narrator_aliases\".\"normalized_alias\") <> ''"
+        },
+        "narrator_aliases_alias_type_valid": {
+          "name": "narrator_aliases_alias_type_valid",
+          "value": "\"narrator_aliases\".\"alias_type\" in ('kunya', 'nasab', 'laqab', 'ism', 'variant')"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.narrator_merge_audit": {
+      "name": "narrator_merge_audit",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "bigint",
+          "primaryKey": true,
+          "notNull": true,
+          "identity": {
+            "type": "always",
+            "name": "narrator_merge_audit_id_seq",
+            "schema": "public",
+            "increment": "1",
+            "startWith": "1",
+            "minValue": "1",
+            "maxValue": "9223372036854775807",
+            "cache": "1",
+            "cycle": false
+          }
+        },
+        "source_narrator_id": {
+          "name": "source_narrator_id",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "target_narrator_id": {
+          "name": "target_narrator_id",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "merged_by": {
+          "name": "merged_by",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "reason": {
+          "name": "reason",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "affected_chain_ids": {
+          "name": "affected_chain_ids",
+          "type": "bigint[]",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "previous_snapshot": {
+          "name": "previous_snapshot",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "narrator_merge_audit_source_narrator_id_idx": {
+          "name": "narrator_merge_audit_source_narrator_id_idx",
+          "columns": [
+            {
+              "expression": "source_narrator_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "narrator_merge_audit_target_narrator_id_idx": {
+          "name": "narrator_merge_audit_target_narrator_id_idx",
+          "columns": [
+            {
+              "expression": "target_narrator_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "narrator_merge_audit_source_narrator_id_narrators_id_fk": {
+          "name": "narrator_merge_audit_source_narrator_id_narrators_id_fk",
+          "tableFrom": "narrator_merge_audit",
+          "tableTo": "narrators",
+          "columnsFrom": ["source_narrator_id"],
+          "columnsTo": ["id"],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "narrator_merge_audit_target_narrator_id_narrators_id_fk": {
+          "name": "narrator_merge_audit_target_narrator_id_narrators_id_fk",
+          "tableFrom": "narrator_merge_audit",
+          "tableTo": "narrators",
+          "columnsFrom": ["target_narrator_id"],
+          "columnsTo": ["id"],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "narrator_merge_audit_distinct_narrators": {
+          "name": "narrator_merge_audit_distinct_narrators",
+          "value": "\"narrator_merge_audit\".\"source_narrator_id\" <> \"narrator_merge_audit\".\"target_narrator_id\""
+        },
+        "narrator_merge_audit_merged_by_not_blank": {
+          "name": "narrator_merge_audit_merged_by_not_blank",
+          "value": "btrim(\"narrator_merge_audit\".\"merged_by\") <> ''"
+        },
+        "narrator_merge_audit_reason_not_blank": {
+          "name": "narrator_merge_audit_reason_not_blank",
+          "value": "btrim(\"narrator_merge_audit\".\"reason\") <> ''"
+        },
+        "narrator_merge_audit_snapshot_is_object": {
+          "name": "narrator_merge_audit_snapshot_is_object",
+          "value": "jsonb_typeof(\"narrator_merge_audit\".\"previous_snapshot\") = 'object'"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.narrators": {
+      "name": "narrators",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "bigint",
+          "primaryKey": true,
+          "notNull": true,
+          "identity": {
+            "type": "always",
+            "name": "narrators_id_seq",
+            "schema": "public",
+            "increment": "1",
+            "startWith": "1",
+            "minValue": "1",
+            "maxValue": "9223372036854775807",
+            "cache": "1",
+            "cycle": false
+          }
+        },
+        "source_id": {
+          "name": "source_id",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "source_record_id": {
+          "name": "source_record_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "canonical_name": {
+          "name": "canonical_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "arabic_name": {
+          "name": "arabic_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "normalized_arabic_name": {
+          "name": "normalized_arabic_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "kunya": {
+          "name": "kunya",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "nasab": {
+          "name": "nasab",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "laqab": {
+          "name": "laqab",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "birth_year": {
+          "name": "birth_year",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "death_year": {
+          "name": "death_year",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "biography": {
+          "name": "biography",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "identity_status": {
+          "name": "identity_status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'provisional'"
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "narrators_normalized_arabic_name_idx": {
+          "name": "narrators_normalized_arabic_name_idx",
+          "columns": [
+            {
+              "expression": "normalized_arabic_name",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "narrators_source_id_data_sources_id_fk": {
+          "name": "narrators_source_id_data_sources_id_fk",
+          "tableFrom": "narrators",
+          "tableTo": "data_sources",
+          "columnsFrom": ["source_id"],
+          "columnsTo": ["id"],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "narrators_source_record_unique": {
+          "name": "narrators_source_record_unique",
+          "nullsNotDistinct": false,
+          "columns": ["source_id", "source_record_id"]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "narrators_canonical_name_not_blank": {
+          "name": "narrators_canonical_name_not_blank",
+          "value": "btrim(\"narrators\".\"canonical_name\") <> ''"
+        },
+        "narrators_source_record_requires_source": {
+          "name": "narrators_source_record_requires_source",
+          "value": "\"narrators\".\"source_record_id\" is null or \"narrators\".\"source_id\" is not null"
+        },
+        "narrators_life_years_ordered": {
+          "name": "narrators_life_years_ordered",
+          "value": "\"narrators\".\"birth_year\" <= \"narrators\".\"death_year\""
+        },
+        "narrators_identity_status_valid": {
+          "name": "narrators_identity_status_valid",
+          "value": "\"narrators\".\"identity_status\" in ('verified', 'provisional', 'merged')"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.books": {
+      "name": "books",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "bigint",
+          "primaryKey": true,
+          "notNull": true,
+          "identity": {
+            "type": "always",
+            "name": "books_id_seq",
+            "schema": "public",
+            "increment": "1",
+            "startWith": "1",
+            "minValue": "1",
+            "maxValue": "9223372036854775807",
+            "cache": "1",
+            "cycle": false
+          }
+        },
+        "source_id": {
+          "name": "source_id",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "source_book_id": {
+          "name": "source_book_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "arabic_name": {
+          "name": "arabic_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "slug": {
+          "name": "slug",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "collection_metadata": {
+          "name": "collection_metadata",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'{}'::jsonb"
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "books_source_id_data_sources_id_fk": {
+          "name": "books_source_id_data_sources_id_fk",
+          "tableFrom": "books",
+          "tableTo": "data_sources",
+          "columnsFrom": ["source_id"],
+          "columnsTo": ["id"],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "books_source_book_unique": {
+          "name": "books_source_book_unique",
+          "nullsNotDistinct": false,
+          "columns": ["source_id", "source_book_id"]
+        },
+        "books_source_slug_unique": {
+          "name": "books_source_slug_unique",
+          "nullsNotDistinct": false,
+          "columns": ["source_id", "slug"]
+        },
+        "books_id_source_unique": {
+          "name": "books_id_source_unique",
+          "nullsNotDistinct": false,
+          "columns": ["id", "source_id"]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "books_source_book_id_not_blank": {
+          "name": "books_source_book_id_not_blank",
+          "value": "btrim(\"books\".\"source_book_id\") <> ''"
+        },
+        "books_name_not_blank": {
+          "name": "books_name_not_blank",
+          "value": "btrim(\"books\".\"name\") <> ''"
+        },
+        "books_slug_not_blank": {
+          "name": "books_slug_not_blank",
+          "value": "btrim(\"books\".\"slug\") <> ''"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.chapters": {
+      "name": "chapters",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "bigint",
+          "primaryKey": true,
+          "notNull": true,
+          "identity": {
+            "type": "always",
+            "name": "chapters_id_seq",
+            "schema": "public",
+            "increment": "1",
+            "startWith": "1",
+            "minValue": "1",
+            "maxValue": "9223372036854775807",
+            "cache": "1",
+            "cycle": false
+          }
+        },
+        "book_id": {
+          "name": "book_id",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "source_chapter_id": {
+          "name": "source_chapter_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "chapter_number": {
+          "name": "chapter_number",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "title": {
+          "name": "title",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "arabic_title": {
+          "name": "arabic_title",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "chapters_book_id_books_id_fk": {
+          "name": "chapters_book_id_books_id_fk",
+          "tableFrom": "chapters",
+          "tableTo": "books",
+          "columnsFrom": ["book_id"],
+          "columnsTo": ["id"],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "chapters_book_source_chapter_unique": {
+          "name": "chapters_book_source_chapter_unique",
+          "nullsNotDistinct": false,
+          "columns": ["book_id", "source_chapter_id"]
+        },
+        "chapters_id_book_unique": {
+          "name": "chapters_id_book_unique",
+          "nullsNotDistinct": false,
+          "columns": ["id", "book_id"]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "chapters_source_chapter_id_not_blank": {
+          "name": "chapters_source_chapter_id_not_blank",
+          "value": "btrim(\"chapters\".\"source_chapter_id\") <> ''"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.data_sources": {
+      "name": "data_sources",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "bigint",
+          "primaryKey": true,
+          "notNull": true,
+          "identity": {
+            "type": "always",
+            "name": "data_sources_id_seq",
+            "schema": "public",
+            "increment": "1",
+            "startWith": "1",
+            "minValue": "1",
+            "maxValue": "9223372036854775807",
+            "cache": "1",
+            "cycle": false
+          }
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "source_url": {
+          "name": "source_url",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "version": {
+          "name": "version",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "license": {
+          "name": "license",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "attribution": {
+          "name": "attribution",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "checksum": {
+          "name": "checksum",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "import_metadata": {
+          "name": "import_metadata",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'{}'::jsonb"
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "data_sources_name_version_unique": {
+          "name": "data_sources_name_version_unique",
+          "nullsNotDistinct": true,
+          "columns": ["name", "version"]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "data_sources_name_not_blank": {
+          "name": "data_sources_name_not_blank",
+          "value": "btrim(\"data_sources\".\"name\") <> ''"
+        }
+      },
+      "isRLSEnabled": false
+    }
+  },
+  "enums": {},
+  "schemas": {},
+  "sequences": {},
+  "roles": {},
+  "policies": {},
+  "views": {},
+  "_meta": {
+    "columns": {},
+    "schemas": {},
+    "tables": {}
+  }
+}
