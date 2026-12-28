@@ -1,0 +1,26 @@
+import type * as schema from "./schema/index.js";
+
+export type DataSource = typeof schema.dataSources.$inferSelect;
+export type NewDataSource = typeof schema.dataSources.$inferInsert;
+export type Book = typeof schema.books.$inferSelect;
+export type NewBook = typeof schema.books.$inferInsert;
+export type Chapter = typeof schema.chapters.$inferSelect;
+export type NewChapter = typeof schema.chapters.$inferInsert;
+export type Hadith = typeof schema.hadiths.$inferSelect;
+export type NewHadith = typeof schema.hadiths.$inferInsert;
+export type Translation = typeof schema.translations.$inferSelect;
+export type NewTranslation = typeof schema.translations.$inferInsert;
+export type Narrator = typeof schema.narrators.$inferSelect;
+export type NewNarrator = typeof schema.narrators.$inferInsert;
+export type NarratorAlias = typeof schema.narratorAliases.$inferSelect;
+export type NewNarratorAlias = typeof schema.narratorAliases.$inferInsert;
+export type NarratorMergeAudit = typeof schema.narratorMergeAudit.$inferSelect;
+export type NewNarratorMergeAudit = typeof schema.narratorMergeAudit.$inferInsert;
+export type Chain = typeof schema.chains.$inferSelect;
+export type NewChain = typeof schema.chains.$inferInsert;
+export type ChainNarrator = typeof schema.chainNarrators.$inferSelect;
+export type NewChainNarrator = typeof schema.chainNarrators.$inferInsert;
+export type TransmissionEdge = typeof schema.transmissionEdges.$inferSelect;
+export type NewTransmissionEdge = typeof schema.transmissionEdges.$inferInsert;
+export type NarratorIdentityCandidate = typeof schema.narratorIdentityCandidates.$inferSelect;
+export type NewNarratorIdentityCandidate = typeof schema.narratorIdentityCandidates.$inferInsert;

@@ -54,7 +54,19 @@ curl.exe -fsS http://127.0.0.1:8443/healthz
 curl.exe -fsS -o NUL -w "%{http_code}\n" http://127.0.0.1:9090/readyz
 ```
 
-### 3. Stop, persist, or reset local data
+### 3. Create the schema and load fixture data
+
+With `postgres` running, from the host:
+
+```powershell
+pnpm install
+pnpm db:migrate
+pnpm db:seed
+```
+
+Both commands are safe to re-run. The seed is synthetic data labelled `[FIXTURE]`, not real or verified Hadith records. If you changed `POSTGRES_PORT`, set `DATABASE_URL` to match.
+
+### 4. Stop, persist, or reset local data
 
 - Stop containers while **preserving** PostgreSQL and HydraDB volumes:
   ```powershell
@@ -65,7 +77,7 @@ curl.exe -fsS -o NUL -w "%{http_code}\n" http://127.0.0.1:9090/readyz
   docker compose down -v
   ```
 
-### 4. Optional ingestion CLI container
+### 5. Optional ingestion CLI container
 
 The Python ingestion CLI (`riwayah-ingest`) is defined under the optional `ingestion` profile so it does not run as a daemon during `docker compose up`:
 
