@@ -1,0 +1,50 @@
+{
+  "name": "isnad-chrono",
+  "audited_on": "2026-12-29",
+  "v1_decision": "deferred",
+  "homepage": "https://huggingface.co/datasets/HeshamHaroon/isnad-chrono",
+  "version": "5f78eeabf5e30f57e46b898d569412ca9ac1fef2",
+  "version_kind": "git_commit",
+  "release": "v0.1.1",
+  "license": "CC-BY-4.0",
+  "license_notes": "Covers the derived numbers. The dataset card says the licence of hdith.com itself is unstated.",
+  "redistribution": "permitted_with_attribution",
+  "upstream": "https://hdith.com",
+  "attribution": "isnad-chrono (Hesham Haroon, 2026), derived from hdith.com",
+  "files": [
+    {
+      "url": "https://huggingface.co/datasets/HeshamHaroon/isnad-chrono/resolve/5f78eeabf5e30f57e46b898d569412ca9ac1fef2/README.md",
+      "bytes": 16111,
+      "sha256": "53cf58954fc4784a8c2abdf2ae733605eb98a6c365dbafe4c7ebcdd06bfdd024"
+    },
+    {
+      "url": "https://huggingface.co/datasets/HeshamHaroon/isnad-chrono/resolve/5f78eeabf5e30f57e46b898d569412ca9ac1fef2/checks.json",
+      "bytes": 5199,
+      "sha256": "45a5ea15442e60fae6f0325cbe67224dabce6e4f44c3799102996f22a09aee6f"
+    },
+    {
+      "url": "https://huggingface.co/datasets/HeshamHaroon/isnad-chrono/resolve/5f78eeabf5e30f57e46b898d569412ca9ac1fef2/data/chains.parquet",
+      "bytes": 2913288,
+      "sha256": "8acfecd6998b41654a48c61ec7fdee6750c4b0cc96590f58ff3ad480cd0ea383",
+      "rows": 702156
+    },
+    {
+      "url": "https://huggingface.co/datasets/HeshamHaroon/isnad-chrono/resolve/5f78eeabf5e30f57e46b898d569412ca9ac1fef2/data/narrators.parquet",
+      "bytes": 382988,
+      "sha256": "ff48f0de347bcb271bc06bf1c50752c00fb9c5c1793d2ad87951d134b49867d7",
+      "rows": 23487
+    },
+    {
+      "url": "https://huggingface.co/datasets/HeshamHaroon/isnad-chrono/resolve/5f78eeabf5e30f57e46b898d569412ca9ac1fef2/data/groups.parquet",
+      "bytes": 411941,
+      "sha256": "19d2bb0561d1c6730584a498dd29ca55e65d7a3fb44d2494b00b4df900431756",
+      "rows": 30959
+    },
+    {
+      "url": "https://huggingface.co/datasets/HeshamHaroon/isnad-chrono/resolve/5f78eeabf5e30f57e46b898d569412ca9ac1fef2/data/occurrences.parquet",
+      "bytes": 2145327,
+      "sha256": "611866bd0f14d65cb5395183c28e38ee37650e2b7db31807e11ac2697c99d5d2",
+      "rows": 209124
+    }
+  ]
+}
