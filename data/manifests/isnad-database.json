@@ -1,0 +1,30 @@
+{
+  "name": "Isnad_Database",
+  "audited_on": "2026-12-29",
+  "v1_decision": "deferred",
+  "homepage": "https://github.com/Salman-Naif/Isnad_Database",
+  "version": "b349f9b2ce1b7122a9e5d1f9d979af1dc29eac3c",
+  "version_kind": "git_commit",
+  "license": "MIT",
+  "license_notes": "Covers the code only. The hadith data is not in the repository, and docs/DATA_SOURCES.md says rights in the Shamela editions stay with their holders.",
+  "redistribution": "no_data_published",
+  "upstream": "https://shamela.ws",
+  "attribution": "Isnad team (Salman-Naif/Isnad_Database)",
+  "files": [
+    {
+      "url": "https://raw.githubusercontent.com/Salman-Naif/Isnad_Database/b349f9b2ce1b7122a9e5d1f9d979af1dc29eac3c/LICENSE",
+      "bytes": 1166,
+      "sha256": "629587156178ea13a29c0dbc6cb503a214b2fcf26012c5cb3be3fafdf8e89647"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Salman-Naif/Isnad_Database/b349f9b2ce1b7122a9e5d1f9d979af1dc29eac3c/docs/DATA_SOURCES.md",
+      "bytes": 9893,
+      "sha256": "0a0bd0144689115c91b2b6daae4356a579043c2756e8d449da230fd3fab18e5d"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Salman-Naif/Isnad_Database/b349f9b2ce1b7122a9e5d1f9d979af1dc29eac3c/docs/hadith_format.example.json",
+      "bytes": 1290,
+      "sha256": "a7ac15211f037c7ff731664add010fa1b1b87fa6586be2ccf6726c8ca92d9872"
+    }
+  ]
+}

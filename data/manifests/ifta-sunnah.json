@@ -1,0 +1,77 @@
+{
+  "name": "Ifta Sunnah Hadith and Narrators Dataset",
+  "audited_on": "2026-12-29",
+  "v1_decision": "structured_adapter",
+  "homepage": "https://github.com/JehadOumer/Ifta-Sunnah-Hadith-and-Narrators-Dataset",
+  "version": "08215403b09590e62cbb7fde1e78de510d19174e",
+  "version_kind": "git_commit",
+  "license": null,
+  "license_notes": "The GitHub repository has no licence and no corpus files. Each Kaggle release declares its own licence, listed below. No reuse terms were found on the home or about page of the upstream platform.",
+  "redistribution": "do_not_commit",
+  "upstream": "https://sunna.alifta.gov.sa",
+  "attribution": "Ifta' Sunnah Platform (King Abdullah bin Abdul Aziz Program for the Prophetic Sunnah), structured by Jehad Oumer",
+  "releases": [
+    {
+      "role": "ID-linked chains",
+      "homepage": "https://www.kaggle.com/datasets/jehadoumer/ifta-hadith-isnad-linked-graph-data",
+      "version": "7",
+      "version_kind": "kaggle_dataset_version",
+      "license": "CC BY-NC-SA 3.0 IGO",
+      "total_bytes": 5639190297,
+      "published_hadith_count": 257840,
+      "inspected_files": [
+        {
+          "url": "https://www.kaggle.com/api/v1/datasets/download/jehadoumer/ifta-hadith-isnad-linked-graph-data/README.md?datasetVersionNumber=7",
+          "bytes": 22592,
+          "sha256": "dd0fd9e9948087a61d98f495ae822516bab890b2ec776068acee56bebda55886"
+        },
+        {
+          "url": "https://www.kaggle.com/api/v1/datasets/download/jehadoumer/ifta-hadith-isnad-linked-graph-data/dataset_manifest.json?datasetVersionNumber=7",
+          "bytes": 6677,
+          "sha256": "5d45907f91838af45bcb6ada3991adb5db6a5c281194036957a927090f2f3d9d"
+        },
+        {
+          "url": "https://www.kaggle.com/api/v1/datasets/download/jehadoumer/ifta-hadith-isnad-linked-graph-data/al-marasil-li-abi-dawud.json?datasetVersionNumber=7",
+          "bytes": 4868893,
+          "sha256": "4f73e52174cf05f5832961138f9eebb45c4d3942cccabae18b8788c26d672e5f",
+          "hadiths": 520,
+          "chains": 586
+        }
+      ]
+    },
+    {
+      "role": "chapters, full text and narrator catalogue",
+      "homepage": "https://www.kaggle.com/datasets/jehadoumer/ifta-hadith-corpus-original",
+      "version": "14",
+      "version_kind": "kaggle_dataset_version",
+      "license": "CC BY-SA 4.0",
+      "total_bytes": 9807649446,
+      "published_hadith_count": 276347,
+      "inspected_files": [
+        {
+          "url": "https://www.kaggle.com/api/v1/datasets/download/jehadoumer/ifta-hadith-corpus-original/README.md?datasetVersionNumber=14",
+          "bytes": 7231,
+          "sha256": "da20656cc06f574a636f7a967b8ff9f494c06a348d32c2d7c23a17ab7b32a42c"
+        },
+        {
+          "url": "https://www.kaggle.com/api/v1/datasets/download/jehadoumer/ifta-hadith-corpus-original/book_manifest.json?datasetVersionNumber=14",
+          "bytes": 6781,
+          "sha256": "452e29246a736ebcd34f920b434f1874660cda630e1bb479cad5cf782182c4f9"
+        },
+        {
+          "url": "https://www.kaggle.com/api/v1/datasets/download/jehadoumer/ifta-hadith-corpus-original/ifta_narrators.json?datasetVersionNumber=14",
+          "bytes": 16826873,
+          "sha256": "ac2d4b4eb7e6f3630ea2034b5c9ddb10743cb9d09c4fd1a7dc1924150755e6bf",
+          "narrators": 20957
+        },
+        {
+          "url": "https://www.kaggle.com/api/v1/datasets/download/jehadoumer/ifta-hadith-corpus-original/al-marasil-li-abi-dawud.json?datasetVersionNumber=14",
+          "bytes": 9583967,
+          "sha256": "a3308af4c751938066f60deafcf5ac5a65615b8807345a84b4f2b99b473e082e",
+          "hadiths": 543,
+          "chains": 614
+        }
+      ]
+    }
+  ]
+}
