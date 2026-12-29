@@ -1,0 +1,2 @@
+# Check out LF on every platform: Biome rejects CRLF, so Windows checkouts would fail `pnpm lint`.
+* text=auto eol=lf

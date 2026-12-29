@@ -118,6 +118,14 @@ Root scripts (wired in `package.json`):
 
 Python CLI (`ingestion/`): commands for importing datasets, validating source data, extracting chains, resolving narrator candidates, and generating ingestion/data-quality reports. Document exact flags and arguments in `docs/ingestion.md` once implemented.
 
+## Continuous Integration
+
+`.github/workflows/ci.yml` runs on every pull request and every push to `main`, with no secrets:
+
+- **JavaScript**: lint, typecheck, build, and tests against PostgreSQL 16. Also fails when the Drizzle schema has changed without a committed migration.
+- **Python 3.11 and 3.12**: `ruff check`, `ruff format --check`, and `pytest`.
+- **Docker stack**: builds and starts the Compose stack, waits for every health check, and runs the ingestion CLI image.
+
 ## Required Automated Test Coverage
 
 1. Source adapter parsing
