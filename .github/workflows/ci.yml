@@ -1,0 +1,108 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  javascript:
+    name: JavaScript
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      # Database tests create and drop their own databases on this server.
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: riwayah
+          POSTGRES_PASSWORD: riwayah_ci
+          POSTGRES_DB: riwayah_graph
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U riwayah -d riwayah_graph"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgresql://riwayah:riwayah_ci@localhost:5432/riwayah_graph
+      NEXT_TELEMETRY_DISABLED: "1"
+      TURBO_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - name: Check that migrations match the schema
+        run: |
+          pnpm --filter @riwayah/database db:generate
+          if [ -n "$(git status --porcelain packages/database/migrations)" ]; then
+            echo "::error::Schema changed without a migration. Run db:generate and commit the result."
+            git status --short packages/database/migrations
+            exit 1
+          fi
+      - run: pnpm build
+      - run: pnpm test
+
+  python:
+    name: Python ${{ matrix.python-version }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        # The oldest supported version, and the one the ingestion image uses.
+        python-version: ["3.11", "3.12"]
+    defaults:
+      run:
+        working-directory: ingestion
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: ingestion/pyproject.toml
+      - run: pip install -e ".[dev]"
+      - run: ruff check .
+      - run: ruff format --check .
+      - run: pytest
+
+  docker:
+    name: Docker stack
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: sh infra/scripts/init-hydradb-token.sh
+      - name: Start the full stack and wait until it is healthy
+        run: docker compose up --build --detach --wait --wait-timeout 180
+      - name: Check the API and web app from the host
+        run: |
+          curl --fail --silent --show-error http://127.0.0.1:4000/health
+          curl --fail --silent --show-error --output /dev/null http://127.0.0.1:3000/
+      - run: docker compose --profile ingestion run --build --rm ingestion --help
+      - name: Show container logs
+        if: failure()
+        run: |
+          docker compose ps --all
+          docker compose logs --no-color --tail 200
