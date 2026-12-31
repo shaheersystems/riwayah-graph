@@ -1,0 +1,77 @@
+{
+  "id": 3,
+  "metadata": {
+    "id": 3,
+    "length": 4,
+    "arabic": {
+      "title": "كتاب تجريبي مطابق لهيكل hadith-json",
+      "author": "مؤلف تجريبي",
+      "introduction": ""
+    },
+    "english": {
+      "title": "Synthetic Hadith-JSON Sample Book",
+      "author": "Synthetic Compiler",
+      "introduction": "Synthetic fixture matching the hadith-json schema."
+    }
+  },
+  "chapters": [
+    {
+      "id": 0,
+      "bookId": 3,
+      "arabic": "مقدمة الكتاب",
+      "english": "Introduction"
+    },
+    {
+      "id": 35.2,
+      "bookId": 3,
+      "arabic": "كتاب التوثيق الفرعي",
+      "english": "Decimal Chapter ID Sample"
+    }
+  ],
+  "hadiths": [
+    {
+      "id": 1001,
+      "idInBook": 1,
+      "chapterId": 0,
+      "bookId": 3,
+      "arabic": "حَدَّثَنَا عَبْدُ اللَّهِ بْنُ يُوسُفَ ، أَخْبَرَنَا مَالِكٌ ، عَنِ ابْنِ شِهَابٍ ، عَنْ عُرْوَةَ ، أَنَّ النَّبِيَّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ قَالَ : نَصٌّ تَجْرِيبِيٌّ أَوَّلُ.",
+      "english": {
+        "narrator": "Narrated Urwah:",
+        "text": "First synthetic placeholder English text."
+      }
+    },
+    {
+      "id": 1002,
+      "idInBook": 2,
+      "chapterId": 35.2,
+      "bookId": 3,
+      "arabic": "نَصٌّ تَجْرِيبِيٌّ قَصِيرٌ بِحُرُوفٍ فَارِسِيَّةٍ: لَیْسَ الْخَبَرُ کَالْمُعَایَنَةِ",
+      "english": {
+        "narrator": "Narrated Synthetic Companion:",
+        "text": "Second synthetic placeholder English text."
+      }
+    },
+    {
+      "id": 1003,
+      "idInBook": 3,
+      "chapterId": 35.2,
+      "bookId": 3,
+      "arabic": "حَدَّثَنَا مُحَمَّدٌ ، أَخْبَرَنَا سُفْيَانُ ، ح وَحَدَّثَنَا أَحْمَدُ ، عَنْ نَافِعٍ ، أَنَّ النَّبِيَّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ قَالَ نَصًّا تَجْرِيبِيًّا ثَالِثًا.",
+      "english": {
+        "narrator": "",
+        "text": ""
+      }
+    },
+    {
+      "id": 1004,
+      "idInBook": 4,
+      "chapterId": 35.2,
+      "bookId": 3,
+      "arabic": "نَصٌّ عَرَبِيٌّ بِلَا إِسْنَادٍ صَرِيحٍ لِاخْتِبَارِ الإِسْنَادِ الإِنْجِلِيزِيِّ.",
+      "english": {
+        "narrator": "Narrated Malik from Nafi on the authority of Ibn Umar",
+        "text": "Fourth synthetic placeholder English text."
+      }
+    }
+  ]
+}
