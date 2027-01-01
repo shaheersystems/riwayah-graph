@@ -18,6 +18,11 @@
     "graph:sync": "pnpm build && node dist/cli/sync.js",
     "graph:rebuild": "pnpm build && node dist/cli/rebuild.js"
   },
+  "dependencies": {
+    "@riwayah/database": "workspace:*",
+    "drizzle-orm": "^0.45.4",
+    "neo4j-driver": "5.28.1"
+  },
   "devDependencies": {
     "@riwayah/config": "workspace:*",
     "@types/node": "^22.13.9"
